@@ -33,35 +33,35 @@ function validateCheckoutDraft(draft) {
   const nextErrors = {}
 
   if (!draft.fullName.trim() || draft.fullName.trim().length < 3) {
-    nextErrors.fullName = 'Enter your full name (min 3 chars).'
+    nextErrors.fullName = 'Ad və soyadı daxil et (minimum 3 simvol).'
   }
 
   const phoneDigits = draft.phone.replace(/\D/g, '')
 
   if (phoneDigits.length < 9 || phoneDigits.length > 15) {
-    nextErrors.phone = 'Enter a valid phone number.'
+    nextErrors.phone = 'Düzgün telefon nömrəsi daxil et.'
   }
 
   if (!draft.address.trim() || draft.address.trim().length < 8) {
-    nextErrors.address = 'Address should be at least 8 characters.'
+    nextErrors.address = 'Ünvan ən azı 8 simvol olmalıdır.'
   }
 
-  if (!draft.city.trim() || !/^[a-zA-Z\s-]{2,}$/u.test(draft.city.trim())) {
-    nextErrors.city = 'Enter a valid city name.'
+  if (!draft.city.trim() || !/^\p{L}[\p{L}\s-]{1,}$/u.test(draft.city.trim())) {
+    nextErrors.city = 'Düzgün şəhər adı daxil et.'
   }
 
   if (!/^[a-zA-Z0-9-]{3,10}$/.test(draft.zip.trim())) {
-    nextErrors.zip = 'Enter a valid ZIP/postal code.'
+    nextErrors.zip = 'Düzgün poçt indeksi daxil et.'
   }
 
   if (!isLuhnValid(draft.cardNumber)) {
-    nextErrors.cardNumber = 'Enter a valid card number.'
+    nextErrors.cardNumber = 'Düzgün kart nömrəsi daxil et.'
   }
 
   const expiryMatch = draft.expiry.trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/)
 
   if (!expiryMatch) {
-    nextErrors.expiry = 'Use MM/YY format.'
+    nextErrors.expiry = 'AA/İİ formatından istifadə et.'
   } else {
     const month = Number(expiryMatch[1])
     const year = Number(expiryMatch[2]) + 2000
@@ -69,12 +69,12 @@ function validateCheckoutDraft(draft) {
     const expiryDate = new Date(year, month)
 
     if (expiryDate <= now) {
-      nextErrors.expiry = 'Card expiry date is in the past.'
+      nextErrors.expiry = 'Kartın son istifadə tarixi keçib.'
     }
   }
 
   if (!/^\d{3,4}$/.test(draft.cvv.trim())) {
-    nextErrors.cvv = 'CVV should be 3 or 4 digits.'
+    nextErrors.cvv = 'CVV 3 və ya 4 rəqəm olmalıdır.'
   }
 
   return nextErrors
@@ -95,17 +95,17 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
     <main className="surv-page py-5">
       <section className="container-fluid">
         <div className="surv-page-head">
-          <span className="surv-page-head__eyebrow">Secure Checkout</span>
-          <h1>Checkout</h1>
-          <p>Enter shipping and payment details to finalize your Surv Store order.</p>
+          <span className="surv-page-head__eyebrow">Təhlükəsiz ödəniş</span>
+          <h1>Ödəniş</h1>
+          <p>Surv Store sifarişini tamamlamaq üçün çatdırılma və ödəniş məlumatlarını daxil et.</p>
         </div>
 
         {cartItems.length === 0 ? (
           <div className="surv-empty-state">
-            <h2>No items to checkout</h2>
-            <p>Add products to your cart first, then return here to complete payment.</p>
+            <h2>Ödəniş üçün məhsul yoxdur</h2>
+            <p>Əvvəl səbətə məhsul əlavə et, sonra ödənişi tamamlamaq üçün buraya qayıt.</p>
             <Link to="/shop" className="surv-btn-main">
-              Browse Products
+              Məhsullara bax
             </Link>
           </div>
         ) : (
@@ -124,13 +124,13 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                 onPlaceOrder()
               }}
             >
-              <h3>Shipping details</h3>
+              <h3>Çatdırılma məlumatları</h3>
               <div className="surv-checkout-grid">
                 <label>
-                  Full name
+                  Ad və soyad
                   <input
                     type="text"
-                    placeholder="Your full name"
+                    placeholder="Ad və soyad"
                     className={errors.fullName ? 'is-invalid' : ''}
                     value={draft.fullName}
                     onChange={(event) => updateDraft('fullName', event.target.value)}
@@ -138,7 +138,7 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                   {errors.fullName && <small className="surv-field-error">{errors.fullName}</small>}
                 </label>
                 <label>
-                  Phone
+                  Telefon
                   <input
                     type="tel"
                     placeholder="+994 xx xxx xx xx"
@@ -149,10 +149,10 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                   {errors.phone && <small className="surv-field-error">{errors.phone}</small>}
                 </label>
                 <label className="is-wide">
-                  Address
+                  Ünvan
                   <input
                     type="text"
-                    placeholder="Street, building, apartment"
+                    placeholder="Küçə, bina, mənzil"
                     className={errors.address ? 'is-invalid' : ''}
                     value={draft.address}
                     onChange={(event) => updateDraft('address', event.target.value)}
@@ -160,10 +160,10 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                   {errors.address && <small className="surv-field-error">{errors.address}</small>}
                 </label>
                 <label>
-                  City
+                  Şəhər
                   <input
                     type="text"
-                    placeholder="Baku"
+                    placeholder="Bakı"
                     className={errors.city ? 'is-invalid' : ''}
                     value={draft.city}
                     onChange={(event) => updateDraft('city', event.target.value)}
@@ -171,7 +171,7 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                   {errors.city && <small className="surv-field-error">{errors.city}</small>}
                 </label>
                 <label>
-                  ZIP
+                  Poçt indeksi
                   <input
                     type="text"
                     placeholder="AZ1000"
@@ -183,10 +183,10 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                 </label>
               </div>
 
-              <h3>Payment</h3>
+              <h3>Ödəniş</h3>
               <div className="surv-checkout-grid">
                 <label>
-                  Card number
+                  Kart nömrəsi
                   <input
                     type="text"
                     placeholder="0000 0000 0000 0000"
@@ -197,10 +197,10 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                   {errors.cardNumber && <small className="surv-field-error">{errors.cardNumber}</small>}
                 </label>
                 <label>
-                  Expiry
+                  Son istifadə
                   <input
                     type="text"
-                    placeholder="MM/YY"
+                    placeholder="AA/İİ"
                     className={errors.expiry ? 'is-invalid' : ''}
                     value={draft.expiry}
                     onChange={(event) => updateDraft('expiry', event.target.value)}
@@ -221,15 +221,15 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
               </div>
 
               <button type="submit" className="surv-btn-main">
-                Place order
+                Sifarişi təsdiqlə
               </button>
               <button type="button" className="surv-btn-ghost" onClick={onOpenAuth}>
-                Sign in for faster checkout
+                Daha sürətli ödəniş üçün daxil ol
               </button>
             </form>
 
             <aside className="surv-checkout-summary">
-              <h3>Order summary</h3>
+              <h3>Sifariş xülasəsi</h3>
               <ul>
                 {cartItems.map((item) => (
                   <li key={item.id}>
@@ -241,7 +241,7 @@ function CheckoutPage({ cartItems, subtotal, onOpenAuth, draft, onDraftChange, o
                 ))}
               </ul>
               <div className="surv-checkout-summary__total">
-                <span>Total</span>
+                <span>Yekun</span>
                 <strong>${subtotal.toFixed(2)}</strong>
               </div>
             </aside>

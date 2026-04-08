@@ -62,22 +62,17 @@ function CategorySection() {
       <div className="container-fluid">
         <div className="surv-category__head">
           <div className="surv-category__title-wrap">
-            <span className="surv-category__eyebrow">Discover by Type</span>
-            <h2 className="surv-category__title">Shop by Category</h2>
-            <p className="surv-category__subtitle">
-              Pick your lane and jump into curated groceries, drinks, bakery and more.
-            </p>
+            <span className="surv-category__eyebrow">Növə görə kəşf et</span>
+            <h2 className="surv-category__title">Kateqoriyalar</h2>
           </div>
 
           <div className="surv-category__controls">
-            <a href="#" className="surv-category__view-all">
-              View all categories
-            </a>
+            <span className="surv-category__count">{categories.length} kateqoriya</span>
             <div className="surv-category__nav">
-              <button className="category-carousel-prev" aria-label="Previous categories">
+              <button className="category-carousel-prev" aria-label="Əvvəlki kateqoriyalar">
                 ❮
               </button>
-              <button className="category-carousel-next" aria-label="Next categories">
+              <button className="category-carousel-next" aria-label="Növbəti kateqoriyalar">
                 ❯
               </button>
             </div>
@@ -92,25 +87,23 @@ function CategorySection() {
             prevEl: '.category-carousel-prev',
           }}
           speed={550}
-          spaceBetween={18}
+          spaceBetween={12}
           breakpoints={{
-            0: { slidesPerView: 1.2 },
-            576: { slidesPerView: 2.2 },
-            768: { slidesPerView: 3.2 },
-            991: { slidesPerView: 4.2 },
-            1400: { slidesPerView: 5.2 },
+            0: { slidesPerView: 1.45 },
+            576: { slidesPerView: 2.45 },
+            768: { slidesPerView: 3.45 },
+            991: { slidesPerView: 4.75 },
+            1400: { slidesPerView: 6.1 },
           }}
         >
           {categories.map((item, index) => (
             <SwiperSlide key={item.id}>
               <a href="#" className="surv-category__card" style={{ '--category-delay': `${index * 85}ms` }}>
-                <span className="surv-category__badge">{item.badge}</span>
                 <div className="surv-category__icon-wrap">
                   <img src={item.image} alt={item.title} />
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.meta}</p>
-                <span className="surv-category__card-cta">Explore →</span>
               </a>
             </SwiperSlide>
           ))}

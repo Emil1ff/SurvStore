@@ -12,26 +12,26 @@ function WishlistPage({
     <main className="surv-page py-5">
       <section className="container-fluid">
         <div className="surv-page-head">
-          <span className="surv-page-head__eyebrow">Saved items</span>
-          <h1>Wishlist</h1>
-          <p>Keep products here for later and move them to cart when you are ready.</p>
+          <span className="surv-page-head__eyebrow">Saxlanan məhsullar</span>
+          <h1>İstək siyahısı</h1>
+          <p>Məhsulları sonra almaq üçün burada saxla və hazır olduqda səbətə köçür.</p>
         </div>
 
         {products.length === 0 ? (
           <div className="surv-account-cards">
             <article>
-              <h3>No saved products yet</h3>
-              <p>Browse catalog and start saving your favorites to build a smart list.</p>
+              <h3>Hələ saxlanmış məhsul yoxdur</h3>
+              <p>Kataloqa bax və sevdiklərini saxlayaraq ağıllı siyahı yarat.</p>
               <Link to="/shop" className="surv-btn-main">
-                Browse products
+                Məhsullara bax
               </Link>
             </article>
 
             <article>
-              <h3>Wishlist tips</h3>
-              <p>Use wishlist before payday, then bulk add to cart in one click.</p>
+              <h3>İstək siyahısı məsləhəti</h3>
+              <p>Maaş gününə qədər məhsulları istək siyahısında saxla, sonra bir kliklə səbətə əlavə et.</p>
               <Link to="/deals" className="surv-btn-ghost">
-                See current deals
+                Cari endirimlərə bax
               </Link>
             </article>
           </div>

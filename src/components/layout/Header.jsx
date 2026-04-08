@@ -45,60 +45,45 @@ function Header({ onOpenAuth, onOpenCartDrawer, cartCount, cartSubtotal, wishlis
       <div className="container-fluid">
         <div ref={topSectionRef} className="surv-header__top">
           <div className="surv-header__promo">
-            <span>Fresh stock dropped today.</span>
-            <Link to="/shop">Explore deals</Link>
+            <span>Bu gün təzə məhsullar yeniləndi.</span>
+            <Link to="/shop">Endirimlərə bax</Link>
           </div>
 
           <div className="surv-header__main">
-            <Link to="/" className="surv-header__logo" aria-label="Surv Store Home">
+            <Link to="/" className="surv-header__logo" aria-label="Surv Store ana səhifə">
               <span className="surv-header__brandmark">Surv Store</span>
             </Link>
 
-            <form className="surv-header__search" onSubmit={(event) => event.preventDefault()}>
-              <select className="surv-header__search-select" defaultValue="All Categories">
-                <option>All Categories</option>
-                <option>Groceries</option>
-                <option>Drinks</option>
-                <option>Chocolates</option>
-              </select>
-              <input
-                type="text"
-                className="surv-header__search-input"
-                placeholder="Search for more than 20,000 products"
-              />
-              <button type="submit" className="surv-header__search-button">
-                Search
-              </button>
-            </form>
+
 
             <div className="surv-header__utility">
               <div className="surv-header__support">
-                <small>Support</small>
+                <small>Dəstək</small>
                 <strong>+980-34984089</strong>
               </div>
 
-              <ul className="surv-header__icons" aria-label="Quick actions">
+              <ul className="surv-header__icons" aria-label="Sürətli əməliyyatlar">
                 <li>
-                  <button type="button" aria-label="Account" onClick={onOpenAuth}>
+                  <button type="button" aria-label="Hesab" onClick={onOpenAuth}>
                     AC
                   </button>
                 </li>
                 <li>
-                  <Link to="/wishlist" aria-label="Wishlist">
+                  <Link to="/wishlist" aria-label="İstək siyahısı">
                     WL{wishlistCount > 0 ? ` ${wishlistCount}` : ''}
                   </Link>
                 </li>
               </ul>
 
               <button type="button" className="surv-header__cart" onClick={onOpenCartDrawer}>
-                <span>Your Cart ({cartCount})</span>
+                <span>Səbət ({cartCount})</span>
                 <strong>${cartSubtotal.toFixed(2)}</strong>
               </button>
             </div>
           </div>
         </div>
 
-        <div ref={navWrapRef} className="surv-header__nav-wrap">
+        <div ref={navWrapRef} className="surv-header__nav-wrap ">
           <button
             type="button"
             className="surv-header__menu-toggle"
@@ -106,19 +91,35 @@ function Header({ onOpenAuth, onOpenCartDrawer, cartCount, cartSubtotal, wishlis
             aria-expanded={isMenuOpen}
             aria-controls="surv-header-nav"
           >
-            Menu
+            Menyu
           </button>
 
-          <div className="surv-header__department">
-            <label htmlFor="department-select">Department</label>
-            <select id="department-select" defaultValue="Shop by Departments">
-              <option>Shop by Departments</option>
-              <option>Groceries</option>
-              <option>Drinks</option>
-              <option>Chocolates</option>
+          {/* <div className="surv-header__department">
+            <label htmlFor="department-select">Şöbə</label>
+            <select id="department-select" defaultValue="Şöbələr üzrə al">
+              <option>Şöbələr üzrə al</option>
+              <option>Ərzaq</option>
+              <option>İçkilər</option>
+              <option>Şokoladlar</option>
             </select>
-          </div>
+          </div> */}
 
+          <form className="surv-header__search" onSubmit={(event) => event.preventDefault()}>
+            <select className="surv-header__search-select" defaultValue="Bütün kateqoriyalar">
+              <option>Bütün kateqoriyalar</option>
+              <option>Ərzaq</option>
+              <option>İçkilər</option>
+              <option>Şokoladlar</option>
+            </select>
+            <input
+              type="text"
+              className="surv-header__search-input"
+              placeholder="20.000-dən çox məhsulda axtar"
+            />
+            <button type="submit" className="surv-header__search-button">
+              Axtar
+            </button>
+          </form>
           <ul
             id="surv-header-nav"
             className={`surv-header__nav ${isMenuOpen ? 'is-open' : ''}`}
@@ -136,6 +137,7 @@ function Header({ onOpenAuth, onOpenCartDrawer, cartCount, cartSubtotal, wishlis
               </li>
             ))}
           </ul>
+
         </div>
       </div>
     </header>

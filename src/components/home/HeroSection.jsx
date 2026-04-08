@@ -40,14 +40,14 @@ function HeroSection() {
                           {slide.cta}
                         </a>
                         <a href="#" className="surv-hero__btn-link">
-                          Browse deals
+                          Endirimlərə bax
                         </a>
                       </div>
 
                       <div className="surv-hero__chips">
-                        <span>Same day dispatch</span>
-                        <span>Fresh stock guarantee</span>
-                        <span>25k happy customers</span>
+                        <span>Eyni gün göndəriş</span>
+                        <span>Təzə məhsul zəmanəti</span>
+                        <span>25 min məmnun müştəri</span>
                       </div>
                     </div>
 
@@ -66,20 +66,20 @@ function HeroSection() {
               className="surv-hero__mini surv-hero__mini--fresh"
               style={{ backgroundImage: "url('/images/ad-image-1.png')" }}
             >
-              <span className="surv-hero__mini-offer">20% OFF</span>
-              <h3>Fresh Fruits and Vegetables</h3>
-              <p>Daily picked from local farms.</p>
-              <a href="#">Shop collection →</a>
+              <span className="surv-hero__mini-offer">20% ENDİRİM</span>
+              <h3>Təzə meyvə və tərəvəz</h3>
+              <p>Hər gün yerli fermalardan seçilir.</p>
+              <a href="#">Kolleksiyanı al →</a>
             </article>
 
             <article
               className="surv-hero__mini surv-hero__mini--bake"
               style={{ backgroundImage: "url('/images/ad-image-2.png')" }}
             >
-              <span className="surv-hero__mini-offer">15% OFF</span>
-              <h3>Baked Products</h3>
-              <p>Morning-ready breads and sweets.</p>
-              <a href="#">Shop collection →</a>
+              <span className="surv-hero__mini-offer">15% ENDİRİM</span>
+              <h3>Bişmiş məhsullar</h3>
+              <p>Səhər üçün hazır çörək və şirniyyatlar.</p>
+              <a href="#">Kolleksiyanı al →</a>
             </article>
           </aside>
         </div>

@@ -13,10 +13,10 @@ function AuthModal({ isOpen, onClose }) {
         className="surv-modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Account authentication"
+        aria-label="Hesab doğrulaması"
         onClick={(event) => event.stopPropagation()}
       >
-        <button type="button" className="surv-modal__close" onClick={onClose} aria-label="Close modal">
+        <button type="button" className="surv-modal__close" onClick={onClose} aria-label="Pəncərəni bağla">
           x
         </button>
 
@@ -26,27 +26,27 @@ function AuthModal({ isOpen, onClose }) {
             className={mode === 'signin' ? 'is-active' : ''}
             onClick={() => setMode('signin')}
           >
-            Sign in
+            Daxil ol
           </button>
           <button
             type="button"
             className={mode === 'register' ? 'is-active' : ''}
             onClick={() => setMode('register')}
           >
-            Register
+            Qeydiyyat
           </button>
         </div>
 
-        <h3>{mode === 'signin' ? 'Welcome back to Surv Store' : 'Create your Surv Store account'}</h3>
+        <h3>{mode === 'signin' ? 'Surv Store-a yenidən xoş gəldiniz' : 'Surv Store hesabınızı yaradın'}</h3>
 
         <form className="surv-auth__form" onSubmit={(event) => event.preventDefault()}>
-          {mode === 'register' && <input type="text" placeholder="Full name" />}
-          <input type="email" placeholder="Email address" />
-          <input type="password" placeholder="Password" />
-          {mode === 'register' && <input type="password" placeholder="Repeat password" />}
+          {mode === 'register' && <input type="text" placeholder="Ad və soyad" />}
+          <input type="email" placeholder="E-poçt ünvanı" />
+          <input type="password" placeholder="Şifrə" />
+          {mode === 'register' && <input type="password" placeholder="Şifrəni təkrarla" />}
 
           <button type="submit" className="surv-btn-main">
-            {mode === 'signin' ? 'Sign in' : 'Create account'}
+            {mode === 'signin' ? 'Daxil ol' : 'Hesab yarat'}
           </button>
         </form>
       </div>

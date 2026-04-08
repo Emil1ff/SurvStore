@@ -12,25 +12,25 @@ function AppPromoSection() {
         <div className="surv-app__shell">
           <div className="surv-app__device">
             <div className="surv-app__device-glow" aria-hidden="true"></div>
-            <img src="/images/phone.svg" alt="Surv Store mobile app" className="img-fluid" />
+            <img src="/images/phone.svg" alt="Surv Store mobil tətbiqi" className="img-fluid" />
           </div>
 
           <div className="surv-app__content">
-            <span className="surv-app__eyebrow">Mobile Experience</span>
-            <h2>Shop faster with Surv Store App</h2>
+            <span className="surv-app__eyebrow">Mobil təcrübə</span>
+            <h2>Surv Store tətbiqi ilə daha sürətli alış et</h2>
             <p>
-              Save shopping lists, reorder in one tap, track deliveries live and unlock app-only drops every week.
+              Alış-veriş siyahısını saxla, bir toxunuşla yenidən sifariş ver, çatdırılmanı canlı izlə və tətbiqə özəl həftəlik təkliflər qazan.
             </p>
 
             <div className="surv-app__stats">
-              <span>4.9 app rating</span>
-              <span>500k+ installs</span>
-              <span>Instant reorder</span>
+              <span>4.9 tətbiq reytinqi</span>
+              <span>500 min+ yükləmə</span>
+              <span>Dərhal yenidən sifariş</span>
             </div>
 
             <div className="surv-app__stores">
-              <img src="/images/app-store.jpg" alt="Download on App Store" />
-              <img src="/images/google-play.jpg" alt="Get it on Google Play" />
+              <img src="/images/app-store.jpg" alt="App Store-dan yüklə" />
+              <img src="/images/google-play.jpg" alt="Google Play-dən yüklə" />
             </div>
           </div>
         </div>

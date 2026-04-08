@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function ProductCard({
@@ -8,24 +7,26 @@ function ProductCard({
   onToggleWishlist,
   isWishlisted,
 }) {
-  const [quantity, setQuantity] = useState(1)
-
-  const increment = () => setQuantity((prev) => prev + 1)
-  const decrement = () => setQuantity((prev) => (prev > 1 ? prev - 1 : 1))
+  const discountPercent = Number(product.discountPercent || 0)
+  const hasDiscount = discountPercent > 0
+  const oldPrice = hasDiscount
+    ? Number(product.oldPrice || (product.price / (1 - discountPercent / 100))).toFixed(2)
+    : null
+  const currentPrice = Number(product.price).toFixed(2)
 
   const handleAddToCart = () => {
     if (onAddToCart) {
-      onAddToCart(product, quantity)
+      onAddToCart(product, 1)
     }
   }
 
   return (
-    <div className="product-item">
-      {product.badge && <span className="badge bg-success position-absolute m-3">{product.badge}</span>}
+    <div className={`product-item ${hasDiscount ? 'has-discount' : ''}`}>
+      {hasDiscount && <span className="surv-product-card__discount">-{discountPercent}%</span>}
       <button
         type="button"
         className={`btn-wishlist ${isWishlisted ? 'is-active' : ''}`}
-        aria-label="Toggle wishlist"
+        aria-label="İstək siyahısını dəyiş"
         onClick={() => onToggleWishlist?.(product.id)}
       >
         {isWishlisted ? '♥' : '♡'}
@@ -40,41 +41,26 @@ function ProductCard({
       </h3>
       <span className="qty">{product.unit}</span>
       <span className="rating">★ {product.rating}</span>
-      <span className="price">${product.price.toFixed(2)}</span>
-      <div className="d-flex align-items-center justify-content-between">
-        <div className="input-group product-qty">
-          <span className="input-group-btn">
-            <button type="button" className="quantity-left-minus btn btn-danger btn-number" onClick={decrement}>
-              -
-            </button>
-          </span>
-          <input
-            type="text"
-            className="form-control input-number"
-            value={quantity}
-            readOnly
-            aria-label="Quantity"
-          />
-          <span className="input-group-btn">
-            <button type="button" className="quantity-right-plus btn btn-success btn-number" onClick={increment}>
-              +
-            </button>
-          </span>
-        </div>
-        <div className="surv-product-card__actions">
-          {onOpenQuickView && (
-            <button
-              type="button"
-              className="surv-product-card__quick"
-              onClick={() => onOpenQuickView(product)}
-            >
-              Quick view
-            </button>
-          )}
-          <button type="button" className="nav-link" onClick={handleAddToCart}>
-            Add to Cart
+
+      <div className="surv-product-card__price-row">
+        {hasDiscount && <span className="surv-product-card__old-price">{oldPrice} ₼</span>}
+        <span className="price">{currentPrice} ₼</span>
+        {hasDiscount && <span className="surv-product-card__off">-{discountPercent}%</span>}
+      </div>
+
+      <div className="surv-product-card__actions">
+        {onOpenQuickView && (
+          <button
+            type="button"
+            className="surv-product-card__quick"
+            onClick={() => onOpenQuickView(product)}
+          >
+            Sürətli baxış
           </button>
-        </div>
+        )}
+        <button type="button" className="nav-link" onClick={handleAddToCart}>
+          Səbətə əlavə et
+        </button>
       </div>
     </div>
   )

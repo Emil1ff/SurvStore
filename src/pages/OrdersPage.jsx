@@ -1,8 +1,17 @@
 import { Link } from 'react-router-dom'
 
 function OrdersPage({ orders = [], onReorder }) {
+  const statusLabelByKey = {
+    processing: 'Emal olunur',
+  }
+
+  const getStatusLabel = (status) => {
+    const normalizedStatus = String(status || '').toLowerCase()
+    return statusLabelByKey[normalizedStatus] || status
+  }
+
   const formatDate = (dateValue) =>
-    new Date(dateValue).toLocaleDateString('en-GB', {
+    new Date(dateValue).toLocaleDateString('az-AZ', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
@@ -12,17 +21,17 @@ function OrdersPage({ orders = [], onReorder }) {
     <main className="surv-page py-5">
       <section className="container-fluid">
         <div className="surv-page-head">
-          <span className="surv-page-head__eyebrow">Order history</span>
-          <h1>My Orders</h1>
-          <p>Track every order status and quickly reorder your frequent essentials.</p>
+          <span className="surv-page-head__eyebrow">Sifariş tarixçəsi</span>
+          <h1>Sifarişlərim</h1>
+          <p>Hər sifarişin statusunu izlə və tez-tez aldığın məhsulları sürətlə yenidən sifariş et.</p>
         </div>
 
         {orders.length === 0 ? (
           <div className="surv-empty-state">
-            <h2>No order history yet</h2>
-            <p>Your placed orders will appear here with live status updates.</p>
+            <h2>Hələ sifariş tarixçəsi yoxdur</h2>
+            <p>Təsdiqlənən sifarişlərin burada canlı status yenilənmələri ilə görünəcək.</p>
             <Link to="/shop" className="surv-btn-main">
-              Start shopping
+              Alış-verişə başla
             </Link>
           </div>
         ) : (
@@ -30,10 +39,10 @@ function OrdersPage({ orders = [], onReorder }) {
             <table className="surv-cart-table">
               <thead>
                 <tr>
-                  <th>Order ID</th>
-                  <th>Date</th>
-                  <th>Status</th>
-                  <th>Total</th>
+                    <th>Sifariş ID</th>
+                    <th>Tarix</th>
+                    <th>Vəziyyət</th>
+                    <th>Yekun</th>
                   <th></th>
                 </tr>
               </thead>
@@ -48,17 +57,17 @@ function OrdersPage({ orders = [], onReorder }) {
                           .toLowerCase()
                           .replace(/\s+/g, '-')}`}
                       >
-                        {order.status}
+                        {getStatusLabel(order.status)}
                       </span>
                     </td>
                     <td>${order.total.toFixed(2)}</td>
                     <td>
                       <div className="surv-product-detail__actions">
                         <Link to={`/orders/${order.id}`} className="surv-btn-ghost">
-                          Details
+                          Detallar
                         </Link>
                         <button type="button" className="surv-btn-main" onClick={() => onReorder(order.id)}>
-                          Reorder
+                          Yenidən sifariş et
                         </button>
                       </div>
                     </td>

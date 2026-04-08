@@ -16,20 +16,20 @@ function TagCloudSection() {
       <div className="container-fluid">
         <div className="surv-tags__shell">
           <div className="surv-tags__head">
-            <span className="surv-tags__eyebrow">Quick Discovery</span>
-            <h2>People are also looking for</h2>
+            <span className="surv-tags__eyebrow">Sürətli kəşf</span>
+            <h2>İnsanlar bunları da axtarır</h2>
             <p>
-              Explore live search topics from Surv Store users and jump straight to high-demand products.
+              Surv Store istifadəçilərinin canlı axtarış mövzularını izləyin və tələbat yüksək olan məhsullara keçin.
             </p>
             <Link to="/shop" className="surv-tags__cta">
-              Open full catalog
+              Tam kataloqu aç
             </Link>
           </div>
 
           <div className="surv-tags__panel">
             <div className="surv-tags__panel-head">
-              <strong>Trending keywords</strong>
-              <span>Updated every hour</span>
+              <strong>Trend açar sözlər</strong>
+              <span>Hər saat yenilənir</span>
             </div>
 
             <div className="surv-tags__cloud">

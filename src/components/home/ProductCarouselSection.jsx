@@ -5,16 +5,16 @@ import ProductCard from '../shared/ProductCard'
 
 const showcaseMeta = {
   'best-selling': {
-    eyebrow: 'Top Demand',
-    subtitle: 'Most purchased picks this week, ranked by fresh orders and ratings.',
+    eyebrow: 'Yüksək tələb',
+    subtitle: 'Bu həftə ən çox alınan məhsullar, yeni sifariş və reytinqə görə sıralanıb.',
   },
   popular: {
-    eyebrow: 'Community Choice',
-    subtitle: 'What customers keep adding to cart right now across all categories.',
+    eyebrow: 'Müştəri seçimi',
+    subtitle: 'Müştərilərin hazırda müxtəlif kateqoriyalarda səbətə ən çox əlavə etdiyi məhsullar.',
   },
   'just-arrived': {
-    eyebrow: 'Fresh Drop',
-    subtitle: 'Latest arrivals curated for quick discovery and daily essentials.',
+    eyebrow: 'Yeni gələnlər',
+    subtitle: 'Gündəlik ehtiyaclar üçün sürətli kəşf imkanı verən ən son əlavələr.',
   },
 }
 
@@ -27,8 +27,8 @@ function ProductCarouselSection({ sectionKey, title, products, onAddToCart, onOp
   const isSectionIntersectingRef = useRef(false)
 
   const meta = showcaseMeta[sectionKey] || {
-    eyebrow: 'Featured',
-    subtitle: 'Curated picks from our latest collection.',
+    eyebrow: 'Seçilmiş',
+    subtitle: 'Son kolleksiyamızdan seçilmiş məhsullar.',
   }
 
   useEffect(() => {
@@ -92,13 +92,13 @@ function ProductCarouselSection({ sectionKey, title, products, onAddToCart, onOp
 
           <div className="surv-showcase__toolbar">
             <a href="#" className="surv-showcase__view-all">
-              View all products
+              Bütün məhsullar
             </a>
             <div className="surv-showcase__nav">
-              <button className={prevClass} aria-label="Previous products">
+              <button className={prevClass} aria-label="Əvvəlki məhsullar">
                 ❮
               </button>
-              <button className={nextClass} aria-label="Next products">
+              <button className={nextClass} aria-label="Növbəti məhsullar">
                 ❯
               </button>
             </div>

@@ -1,18 +1,18 @@
 import useScrollReveal from '../../hooks/useScrollReveal'
 
 const rowOne = [
-  { src: '/images/post-thumb-1.jpg', alt: 'Beauty routine', size: 'is-wide' },
-  { src: '/images/product-thumb-11.jpg', alt: 'Repair workshop', size: 'is-wide' },
-  { src: '/images/product-thumb-12.jpg', alt: 'Workspace desk', size: 'is-wide' },
-  { src: '/images/post-thumb-2.jpg', alt: 'Books and alphabet blocks', size: 'is-wide' },
+  { src: '/images/post-thumb-1.jpg', alt: 'Gözəllik rutini', size: 'is-wide' },
+  { src: '/images/product-thumb-11.jpg', alt: 'Təmir emalatxanası', size: 'is-wide' },
+  { src: '/images/product-thumb-12.jpg', alt: 'İş masası', size: 'is-wide' },
+  { src: '/images/post-thumb-2.jpg', alt: 'Kitablar və əlifba blokları', size: 'is-wide' },
 ]
 
 const rowTwo = [
-  { src: '/images/product-thumb-12.jpg', alt: 'Workspace tools', size: 'is-medium' },
-  { src: '/images/post-thumb-2.jpg', alt: 'Apple and books', size: 'is-medium' },
-  { src: '/images/product-thumb-13.jpg', alt: 'Nail service table', size: 'is-medium' },
-  { src: '/images/banner-image-2.jpg', alt: 'Fast delivery rider', size: 'is-medium' },
-  { src: '/images/product-thumb-14.jpg', alt: 'Hands detail service', size: 'is-medium' },
+  { src: '/images/product-thumb-12.jpg', alt: 'İş alətləri', size: 'is-medium' },
+  { src: '/images/post-thumb-2.jpg', alt: 'Alma və kitablar', size: 'is-medium' },
+  { src: '/images/product-thumb-13.jpg', alt: 'Dırnaq xidməti masası', size: 'is-medium' },
+  { src: '/images/banner-image-2.jpg', alt: 'Sürətli çatdırılma kuryeri', size: 'is-medium' },
+  { src: '/images/product-thumb-14.jpg', alt: 'Əl baxımı xidməti', size: 'is-medium' },
 ]
 
 function InfiniteGallerySection() {
@@ -34,9 +34,9 @@ function InfiniteGallerySection() {
     <section ref={sectionRef} className={`surv-gallery py-5 ${isVisible ? 'is-visible' : ''}`}>
       <div className="container-fluid">
         <div className="surv-gallery__head">
-          <span className="surv-gallery__eyebrow">Visual Stream</span>
-          <h2>Live Inspiration Wall</h2>
-          <p>Always moving, always fresh, and fully automated with no user interaction.</p>
+          <span className="surv-gallery__eyebrow">Vizual axın</span>
+          <h2>Canlı ilham divarı</h2>
+          <p>Həmişə hərəkətdə, həmişə yenilənən və istifadəçi müdaxiləsi olmadan işləyən təqdimat.</p>
         </div>
       </div>
 

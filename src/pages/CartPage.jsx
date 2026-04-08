@@ -5,17 +5,17 @@ function CartPage({ cartItems, subtotal, onIncrement, onDecrement, onRemove }) {
     <main className="surv-page py-5">
       <section className="container-fluid">
         <div className="surv-page-head">
-          <span className="surv-page-head__eyebrow">Basket</span>
-          <h1>Your Cart</h1>
-          <p>Review quantities, remove items, and continue to checkout when ready.</p>
+          <span className="surv-page-head__eyebrow">Səbət</span>
+          <h1>Sənin səbətin</h1>
+          <p>Miqdarları yoxla, məhsulları sil və hazır olduqda ödənişə keç.</p>
         </div>
 
         {cartItems.length === 0 ? (
           <div className="surv-empty-state">
-            <h2>Your cart is empty</h2>
-            <p>Explore the catalog and add products to start your order.</p>
+            <h2>Səbətin hazırda boşdur</h2>
+            <p>Sifarişə başlamaq üçün kataloqa bax və məhsul əlavə et.</p>
             <Link to="/shop" className="surv-btn-main">
-              Go to Shop
+              Mağazaya keç
             </Link>
           </div>
         ) : (
@@ -24,10 +24,10 @@ function CartPage({ cartItems, subtotal, onIncrement, onDecrement, onRemove }) {
               <table className="surv-cart-table">
                 <thead>
                   <tr>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
+                    <th>Məhsul</th>
+                    <th>Qiymət</th>
+                    <th>Miqdar</th>
+                    <th>Cəm</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -58,7 +58,7 @@ function CartPage({ cartItems, subtotal, onIncrement, onDecrement, onRemove }) {
                       <td>${item.lineTotal.toFixed(2)}</td>
                       <td>
                         <button type="button" className="surv-link-btn" onClick={() => onRemove(item.id)}>
-                          Remove
+                          Sil
                         </button>
                       </td>
                     </tr>
@@ -68,25 +68,25 @@ function CartPage({ cartItems, subtotal, onIncrement, onDecrement, onRemove }) {
             </div>
 
             <aside className="surv-cart-summary">
-              <h3>Order summary</h3>
+              <h3>Sifariş xülasəsi</h3>
               <div>
-                <span>Subtotal</span>
+                <span>Ara cəm</span>
                 <strong>${subtotal.toFixed(2)}</strong>
               </div>
               <div>
-                <span>Shipping</span>
-                <strong>Free</strong>
+                <span>Çatdırılma</span>
+                <strong>Pulsuz</strong>
               </div>
               <div>
-                <span>Total</span>
+                <span>Yekun</span>
                 <strong>${subtotal.toFixed(2)}</strong>
               </div>
 
               <Link to="/checkout" className="surv-btn-main">
-                Proceed to checkout
+                Ödənişə keç
               </Link>
               <Link to="/shop" className="surv-btn-ghost">
-                Continue shopping
+                Alış-verişə davam et
               </Link>
             </aside>
           </div>

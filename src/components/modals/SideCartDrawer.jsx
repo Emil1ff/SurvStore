@@ -24,21 +24,21 @@ function SideCartDrawer({
         className="surv-side-cart"
         role="dialog"
         aria-modal="true"
-        aria-label="Cart drawer"
+        aria-label="Səbət paneli"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="surv-side-cart__head">
-          <h3>Your cart</h3>
-          <button type="button" onClick={onClose} aria-label="Close cart drawer">
+          <h3>Sənin səbətin</h3>
+          <button type="button" onClick={onClose} aria-label="Səbət panelini bağla">
             x
           </button>
         </div>
 
         {cartItems.length === 0 ? (
           <div className="surv-side-cart__empty">
-            <p>Your cart is empty.</p>
+            <p>Səbətin hazırda boşdur.</p>
             <Link to="/shop" className="surv-btn-main" onClick={onClose}>
-              Browse products
+              Məhsullara bax
             </Link>
           </div>
         ) : (
@@ -61,7 +61,7 @@ function SideCartDrawer({
                     </div>
                   </div>
                   <button type="button" className="surv-link-btn" onClick={() => onRemove(item.id)}>
-                    Remove
+                    Sil
                   </button>
                 </article>
               ))}
@@ -72,11 +72,11 @@ function SideCartDrawer({
                 <div className="surv-side-cart__shipping-copy">
                   {shippingRemaining > 0 ? (
                     <p>
-                      Add <strong>${shippingRemaining.toFixed(2)}</strong> more to unlock free shipping.
+                      Pulsuz çatdırılma üçün səbətə daha <strong>${shippingRemaining.toFixed(2)}</strong> əlavə et.
                     </p>
                   ) : (
                     <p>
-                      <strong>Free shipping unlocked.</strong> Your order is eligible.
+                      <strong>Pulsuz çatdırılma aktivdir.</strong> Sifarişin bu kampaniyaya uyğundur.
                     </p>
                   )}
                 </div>
@@ -86,14 +86,14 @@ function SideCartDrawer({
               </div>
 
               <div>
-                <span>Subtotal</span>
+                <span>Ara cəm</span>
                 <strong>${subtotal.toFixed(2)}</strong>
               </div>
               <Link to="/cart" className="surv-btn-ghost" onClick={onClose}>
-                Open cart page
+                Səbət səhifəsini aç
               </Link>
               <Link to="/checkout" className="surv-btn-main" onClick={onClose}>
-                Checkout
+                Ödənişə keç
               </Link>
             </div>
           </>

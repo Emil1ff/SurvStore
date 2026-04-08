@@ -13,14 +13,14 @@ function BlogSection() {
       <div className="container-fluid">
         <div className="surv-blog__head">
           <div className="surv-blog__title-wrap">
-            <span className="surv-blog__eyebrow">Editorial</span>
-            <h2 className="surv-blog__title">Our Recent Blog</h2>
+            <span className="surv-blog__eyebrow">Bloq</span>
+            <h2 className="surv-blog__title">Son yazılarımız</h2>
             <p className="surv-blog__subtitle">
-              Bite-sized stories, practical kitchen tips and curated inspiration from our team.
+              Komandamızdan qısa yazılar, praktik mətbəx məsləhətləri və seçilmiş ilham məzmunu.
             </p>
           </div>
           <a href="#" className="surv-blog__view-all">
-            Read all articles
+            Bütün yazıları oxu
           </a>
         </div>
 
@@ -32,8 +32,8 @@ function BlogSection() {
               </div>
 
               <div className="surv-blog__meta">
-                <span>Date: {post.date}</span>
-                <span>Category: {post.category}</span>
+                <span>Tarix: {post.date}</span>
+                <span>Kateqoriya: {post.category}</span>
               </div>
 
               <h3>
@@ -42,7 +42,7 @@ function BlogSection() {
               <p>{post.excerpt}</p>
 
               <a href="#" className="surv-blog__cta">
-                Continue reading {'>'}
+                Oxumağa davam et {'>'}
               </a>
             </article>
           ))}

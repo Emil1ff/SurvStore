@@ -11,18 +11,18 @@ function DiscountSection() {
       <div className="container-fluid">
         <div className="surv-discount__shell">
           <div className="surv-discount__copy">
-            <span className="surv-discount__eyebrow">Members Offer</span>
+            <span className="surv-discount__eyebrow">Üzv təklifi</span>
             <h2>
-              Get <span>25% Discount</span> on your first purchase
+              İlk alış-verişində <span>25% endirim</span> qazan
             </h2>
             <p>
-              Join the Surv Store circle to unlock weekly promo drops, faster checkout and exclusive early-access items.
+              Həftəlik kampaniyalar, sürətli ödəniş və erkən giriş fürsətləri üçün Surv Store ailəsinə qoşul.
             </p>
 
             <div className="surv-discount__perks">
-              <span>Instant coupon code</span>
-              <span>Priority stock alerts</span>
-              <span>Member-only bundles</span>
+              <span>Dərhal kupon kodu</span>
+              <span>Prioritet stok bildirişləri</span>
+              <span>Yalnız üzvlərə özəl paketlər</span>
             </div>
           </div>
 
@@ -30,20 +30,20 @@ function DiscountSection() {
             <form className="surv-discount__form" onSubmit={(event) => event.preventDefault()}>
               <div className="surv-discount__field">
                 <label htmlFor="discountName" className="form-label">
-                  Name
+                  Ad
                 </label>
                 <input
                   type="text"
                   className="form-control form-control-lg"
                   name="name"
                   id="discountName"
-                  placeholder="Your full name"
+                  placeholder="Ad və soyad"
                 />
               </div>
 
               <div className="surv-discount__field">
                 <label htmlFor="discountEmail" className="form-label">
-                  Email
+                  E-poçt
                 </label>
                 <input
                   type="email"
@@ -56,11 +56,11 @@ function DiscountSection() {
 
               <label className="surv-discount__check" htmlFor="subscribe">
                 <input className="form-check-input" type="checkbox" id="subscribe" value="subscribe" />
-                Subscribe to weekly insider deals
+                Həftəlik özəl endirimlər üçün abunə ol
               </label>
 
               <button type="submit" className="surv-discount__submit">
-                Unlock Discount
+                Endirimi aktiv et
               </button>
             </form>
           </div>

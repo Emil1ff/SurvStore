@@ -17,13 +17,13 @@ function ShopPage({ onAddToCart, onOpenQuickView, onToggleWishlist, isWishlisted
     <main className="surv-page surv-shop-page py-5">
       <section className="container-fluid">
         <div className="surv-page-head">
-          <span className="surv-page-head__eyebrow">Catalog</span>
-          <h1>Shop Products</h1>
-          <p>Filter by category, open quick view modals, and add items directly to your cart.</p>
+          <span className="surv-page-head__eyebrow">Kataloq</span>
+          <h1>Məhsulları al</h1>
+          <p>Kateqoriya ilə filtrlə, sürətli baxış aç və məhsulları birbaşa səbətə əlavə et.</p>
         </div>
 
         <div className="surv-shop-toolbar">
-          <div className="surv-shop-toolbar__tabs" role="tablist" aria-label="Filter products">
+          <div className="surv-shop-toolbar__tabs" role="tablist" aria-label="Məhsulları filtrlə">
             {tabOptions.map((tab) => (
               <button
                 key={tab.id}
@@ -35,7 +35,7 @@ function ShopPage({ onAddToCart, onOpenQuickView, onToggleWishlist, isWishlisted
               </button>
             ))}
           </div>
-          <span className="surv-shop-toolbar__count">{visibleProducts.length} products</span>
+          <span className="surv-shop-toolbar__count">{visibleProducts.length} məhsul</span>
         </div>
 
         <div className="row g-3">

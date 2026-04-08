@@ -62,22 +62,16 @@ function BrandSection() {
       <div className="container-fluid">
         <div className="surv-brand__head">
           <div className="surv-brand__title-wrap">
-            <span className="surv-brand__eyebrow">Curated Partners</span>
-            <h2 className="surv-brand__title">Newly Arrived Brands</h2>
-            <p className="surv-brand__subtitle">
-              Explore standout labels with quality scores and handpicked catalog highlights.
-            </p>
+            <span className="surv-brand__eyebrow">Brendlər</span>
+            <h2 className="surv-brand__title">Populyar brendlər</h2>
           </div>
 
           <div className="surv-brand__controls">
-            <a href="#" className="surv-brand__view-all">
-              Browse all brands
-            </a>
             <div className="surv-brand__nav">
-              <button className="brand-carousel-prev" aria-label="Previous brands">
+              <button className="brand-carousel-prev" aria-label="Əvvəlki brendlər">
                 ❮
               </button>
-              <button className="brand-carousel-next" aria-label="Next brands">
+              <button className="brand-carousel-next" aria-label="Növbəti brendlər">
                 ❯
               </button>
             </div>
@@ -92,13 +86,13 @@ function BrandSection() {
             prevEl: '.brand-carousel-prev',
           }}
           speed={560}
-          spaceBetween={20}
+          spaceBetween={14}
           breakpoints={{
-            0: { slidesPerView: 1.1 },
-            576: { slidesPerView: 1.7 },
-            768: { slidesPerView: 2.2 },
-            991: { slidesPerView: 3.05 },
-            1400: { slidesPerView: 3.6 },
+            0: { slidesPerView: 1.35 },
+            576: { slidesPerView: 2.25 },
+            768: { slidesPerView: 3.1 },
+            991: { slidesPerView: 4.15 },
+            1400: { slidesPerView: 5.1 },
           }}
         >
           {brands.map((brand, index) => (
@@ -115,12 +109,10 @@ function BrandSection() {
                   <span>★ {brand.rating.toFixed(1)}</span>
                 </div>
 
-                <h3>{brand.title}</h3>
-                <p>{brand.description}</p>
+                {/* <h3>{brand.title}</h3> */}
 
                 <div className="surv-brand__foot">
                   <span>{brand.items}</span>
-                  <a href="#">View brand →</a>
                 </div>
               </article>
             </SwiperSlide>

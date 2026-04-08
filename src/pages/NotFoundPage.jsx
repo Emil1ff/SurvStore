@@ -5,10 +5,10 @@ function NotFoundPage() {
     <main className="surv-page py-5">
       <section className="container-fluid">
         <div className="surv-empty-state">
-          <h1>Page not found</h1>
-          <p>The page you requested does not exist or has been moved.</p>
+          <h1>Səhifə tapılmadı</h1>
+          <p>Axtardığın səhifə mövcud deyil və ya başqa yerə köçürülüb.</p>
           <Link to="/" className="surv-btn-main">
-            Back to home
+            Ana səhifəyə qayıt
           </Link>
         </div>
       </section>

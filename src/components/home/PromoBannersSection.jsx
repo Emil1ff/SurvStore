@@ -60,11 +60,11 @@ function PromoBannersSection() {
       <div className="container-fluid">
         <div className="surv-promo__head">
           <div>
-            <span className="surv-promo__eyebrow">Flash Offers</span>
-            <h2 className="surv-promo__title">Seasonal Deals You Should Not Miss</h2>
+            <span className="surv-promo__eyebrow">Ani təkliflər</span>
+            <h2 className="surv-promo__title">Qaçırmamalı olduğun mövsümi endirimlər</h2>
           </div>
           <a href="#" className="surv-promo__view-all">
-            See all offers
+            Bütün təkliflər
           </a>
         </div>
 
@@ -83,10 +83,10 @@ function PromoBannersSection() {
               <p>{banner.text}</p>
               <div className="surv-promo__actions">
                 <a href="#" className="surv-promo__btn-main">
-                  Shop Now
+                  İndi al
                 </a>
                 <a href="#" className="surv-promo__btn-link">
-                  View collection →
+                  Kolleksiyaya bax →
                 </a>
               </div>
             </article>

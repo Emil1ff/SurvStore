@@ -5,36 +5,45 @@ const faqs = [
   {
     id: 1,
     category: 'delivery',
-    q: 'How long does delivery take?',
-    a: 'Most city orders arrive same day, other zones within next day slots.',
+    q: 'Çatdırılma nə qədər vaxt aparır?',
+    a: 'Şəhərdaxili sifarişlərin çoxu eyni gün, digər zonalar növbəti gün çatdırılır.',
   },
   {
     id: 2,
     category: 'returns',
-    q: 'Can I return fresh items?',
-    a: 'Yes, if quality expectations are not met we issue replacement or refund.',
+    q: 'Təzə məhsulları qaytara bilərəm?',
+    a: 'Bəli, keyfiyyət gözləntisi ödənməzsə dəyişdirilir və ya geri ödəniş edilir.',
   },
   {
     id: 3,
     category: 'account',
-    q: 'How do I update saved address?',
-    a: 'Open Account page and edit delivery details under profile settings.',
+    q: 'Saxlanmış ünvanı necə yeniləyim?',
+    a: 'Hesab səhifəsini açıb profil ayarlarından çatdırılma məlumatlarını dəyiş.',
   },
   {
     id: 4,
     category: 'payments',
-    q: 'What payment methods are accepted?',
-    a: 'Cards and major local payment options are supported on checkout.',
+    q: 'Hansı ödəniş üsulları qəbul olunur?',
+    a: 'Ödəniş zamanı kartlar və əsas yerli ödəniş üsulları dəstəklənir.',
   },
   {
     id: 5,
     category: 'orders',
-    q: 'How can I reorder a previous basket?',
-    a: 'Go to My Orders and use the Reorder action for any saved order.',
+    q: 'Əvvəlki səbəti necə yenidən sifariş edim?',
+    a: 'Sifarişlərim səhifəsinə keç və istənilən sifarişdə Yenidən sifariş et düyməsini istifadə et.',
   },
 ]
 
 function HelpPage() {
+  const categoryLabels = {
+    all: 'hamısı',
+    delivery: 'çatdırılma',
+    returns: 'qaytarma',
+    account: 'hesab',
+    payments: 'ödənişlər',
+    orders: 'sifarişlər',
+  }
+
   const [query, setQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState('all')
   const [openFaqId, setOpenFaqId] = useState(null)
@@ -59,19 +68,19 @@ function HelpPage() {
     <main className="surv-page py-5">
       <section className="container-fluid">
         <div className="surv-page-head">
-          <span className="surv-page-head__eyebrow">Support</span>
-          <h1>Help Center</h1>
-          <p>Quick answers and support paths for orders, payments, and account settings.</p>
+          <span className="surv-page-head__eyebrow">Dəstək</span>
+          <h1>Yardım mərkəzi</h1>
+          <p>Sifariş, ödəniş və hesab ayarları üçün sürətli cavablar və dəstək yolları.</p>
         </div>
 
         <div className="surv-help-search">
           <input
             type="search"
-            placeholder="Search help topics"
+            placeholder="Yardım mövzularında axtar"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className="surv-shop-toolbar__tabs" role="tablist" aria-label="FAQ category filters">
+          <div className="surv-shop-toolbar__tabs" role="tablist" aria-label="FAQ kateqoriya filtrləri">
             {categories.map((category) => (
               <button
                 key={category}
@@ -79,7 +88,7 @@ function HelpPage() {
                 className={activeCategory === category ? 'is-active' : ''}
                 onClick={() => setActiveCategory(category)}
               >
-                {category}
+                {categoryLabels[category] || category}
               </button>
             ))}
           </div>
@@ -103,17 +112,17 @@ function HelpPage() {
 
         <div className="surv-account-cards mt-3">
           <article>
-            <h3>Still need help?</h3>
-            <p>Open account sign-in and contact support directly from your dashboard.</p>
+            <h3>Hələ də köməyə ehtiyac var?</h3>
+            <p>Hesabına daxil ol və paneldən birbaşa dəstəklə əlaqə saxla.</p>
             <Link to="/account" className="surv-btn-main">
-              Go to account
+              Hesaba keç
             </Link>
           </article>
           <article>
-            <h3>Track your order fast</h3>
-            <p>Use the orders page to check status and reorder with one click.</p>
+            <h3>Sifarişini tez izlə</h3>
+            <p>Statusu yoxlamaq və bir kliklə yenidən sifariş etmək üçün sifarişlər səhifəsindən istifadə et.</p>
             <Link to="/orders" className="surv-btn-ghost">
-              Open orders
+              Sifarişləri aç
             </Link>
           </article>
         </div>

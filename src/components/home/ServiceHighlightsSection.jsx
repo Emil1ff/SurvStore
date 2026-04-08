@@ -16,20 +16,20 @@ function ServiceHighlightsSection() {
       <div className="container-fluid">
         <div className="surv-services__shell">
           <div className="surv-services__head">
-            <span className="surv-services__eyebrow">Why Surv Store</span>
-            <h2>Premium Service Promise</h2>
+            <span className="surv-services__eyebrow">Niyə Surv Store</span>
+            <h2>Premium xidmət vədi</h2>
             <p>
-              Every order is protected by responsive support, smart logistics, and quality-first fulfillment.
+              Hər sifariş çevik dəstək, ağıllı logistika və keyfiyyət yönümlü icra ilə qorunur.
             </p>
 
             <div className="surv-services__highlights">
-              <span>24/7 support desk</span>
-              <span>Real-time order tracking</span>
-              <span>Fast refund handling</span>
+              <span>24/7 dəstək xidməti</span>
+              <span>Canlı sifariş izləmə</span>
+              <span>Sürətli geri ödəniş</span>
             </div>
 
             <Link to="/account" className="surv-services__cta">
-              Manage your service preferences
+              Xidmət seçimlərini idarə et
             </Link>
           </div>
 

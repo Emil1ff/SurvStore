@@ -13,10 +13,10 @@ function QuickViewModal({ product, onClose, onAddToCart }) {
         className="surv-modal surv-quick-view"
         role="dialog"
         aria-modal="true"
-        aria-label="Quick view"
+        aria-label="Sürətli baxış"
         onClick={(event) => event.stopPropagation()}
       >
-        <button type="button" className="surv-modal__close" onClick={onClose} aria-label="Close modal">
+        <button type="button" className="surv-modal__close" onClick={onClose} aria-label="Pəncərəni bağla">
           x
         </button>
 
@@ -29,7 +29,7 @@ function QuickViewModal({ product, onClose, onAddToCart }) {
           <p>{product.unit}</p>
           <span className="surv-quick-view__price">${product.price.toFixed(2)}</span>
           <p>
-            Quick preview with quantity controls. Open product details page later when needed.
+            Miqdar idarəetməsi ilə sürətli önbaxış. Lazım olduqda məhsul detal səhifəsini açın.
           </p>
 
           <div className="surv-qty-inline">
@@ -50,7 +50,7 @@ function QuickViewModal({ product, onClose, onAddToCart }) {
               onClose()
             }}
           >
-            Add to cart
+            Səbətə əlavə et
           </button>
         </div>
       </div>

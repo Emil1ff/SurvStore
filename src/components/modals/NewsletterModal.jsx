@@ -9,20 +9,20 @@ function NewsletterModal({ isOpen, onClose }) {
         className="surv-modal surv-newsletter"
         role="dialog"
         aria-modal="true"
-        aria-label="Newsletter subscription"
+        aria-label="Bülleten abunəliyi"
         onClick={(event) => event.stopPropagation()}
       >
-        <button type="button" className="surv-modal__close" onClick={onClose} aria-label="Close modal">
+        <button type="button" className="surv-modal__close" onClick={onClose} aria-label="Pəncərəni bağla">
           x
         </button>
-        <span className="surv-newsletter__eyebrow">Welcome offer</span>
-        <h3>Get 10% off your first Surv Store order</h3>
-        <p>Subscribe now and receive your instant code by email.</p>
+        <span className="surv-newsletter__eyebrow">Xoş gəldin təklifi</span>
+        <h3>İlk Surv Store sifarişinizdə 10% endirim qazanın</h3>
+        <p>İndi abunə olun və endirim kodunu e-poçtla dərhal əldə edin.</p>
 
         <form className="surv-newsletter__form" onSubmit={(event) => event.preventDefault()}>
-          <input type="email" placeholder="Enter your email" aria-label="Email address" />
+          <input type="email" placeholder="E-poçtunuzu daxil edin" aria-label="E-poçt ünvanı" />
           <button type="submit" className="surv-btn-main">
-            Get coupon
+            Kuponu al
           </button>
         </form>
       </div>

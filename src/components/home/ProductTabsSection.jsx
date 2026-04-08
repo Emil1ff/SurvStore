@@ -66,15 +66,15 @@ function ProductTabsSection({ onAddToCart, onOpenQuickView, onToggleWishlist, is
       <div className="container-fluid">
         <div className="surv-products__head">
           <div className="surv-products__title-wrap">
-            <span className="surv-products__eyebrow">Best Picks</span>
-            <h2 className="surv-products__title">Trending Products</h2>
+            <span className="surv-products__eyebrow">Ən yaxşı seçimlər</span>
+            <h2 className="surv-products__title">Trend məhsullar</h2>
             <p className="surv-products__subtitle">
-              Dynamic picks updated by demand, freshness and customer favorites.
+              Tələbata, təravətə və müştəri seçimlərinə görə yenilənən dinamik məhsullar.
             </p>
           </div>
 
           <div className="surv-products__toolbar">
-            <nav className="surv-products__tabs" aria-label="Product categories">
+            <nav className="surv-products__tabs" aria-label="Məhsul kateqoriyaları">
               {tabOptions.map((tab) => (
                 <button
                   key={tab.id}
@@ -88,10 +88,10 @@ function ProductTabsSection({ onAddToCart, onOpenQuickView, onToggleWishlist, is
             </nav>
 
             <div className="surv-products__nav">
-              <button className="products-tabs-prev" aria-label="Previous products">
+              <button className="products-tabs-prev" aria-label="Əvvəlki məhsullar">
                 ❮
               </button>
-              <button className="products-tabs-next" aria-label="Next products">
+              <button className="products-tabs-next" aria-label="Növbəti məhsullar">
                 ❯
               </button>
             </div>

@@ -1,4 +1,4 @@
-function SectionHeader({ title, linkLabel = 'View All Categories', children }) {
+function SectionHeader({ title, linkLabel = 'Bütün kateqoriyalara bax', children }) {
   return (
     <div className="section-header d-flex flex-wrap justify-content-between mb-5">
       <h2 className="section-title">{title}</h2>

@@ -194,15 +194,15 @@ function App() {
     if (product) {
       addToast(
         isSaved
-          ? `${product.name} removed from wishlist`
-          : `${product.name} saved to wishlist`,
+          ? `${product.name} istək siyahısından silindi`
+          : `${product.name} istək siyahısına əlavə edildi`,
         isSaved ? 'warning' : 'success'
       )
     }
   }
 
   const handleAddToCart = (product, quantity = 1) => {
-    addToast(`${product.name} added to cart`, 'success')
+    addToast(`${product.name} səbətə əlavə edildi`, 'success')
     setCart((prev) => {
       const existing = prev.find((item) => item.id === product.id)
 
@@ -222,7 +222,7 @@ function App() {
     const product = productsById.get(productId)
 
     if (product) {
-      addToast(`${product.name} quantity increased`, 'info')
+      addToast(`${product.name} miqdarı artırıldı`, 'info')
     }
 
     setCart((prev) =>
@@ -236,7 +236,7 @@ function App() {
     const product = productsById.get(productId)
 
     if (product) {
-      addToast(`${product.name} quantity reduced`, 'info')
+      addToast(`${product.name} miqdarı azaldıldı`, 'info')
     }
 
     setCart((prev) =>
@@ -254,7 +254,7 @@ function App() {
     const product = productsById.get(productId)
 
     if (product) {
-      addToast(`${product.name} removed from cart`, 'warning')
+      addToast(`${product.name} səbətdən silindi`, 'warning')
     }
 
     setCart((prev) => prev.filter((item) => item.id !== productId))
@@ -262,7 +262,7 @@ function App() {
 
   const placeOrder = () => {
     if (cart.length === 0) {
-      addToast('Add products before placing an order', 'warning')
+      addToast('Sifarişi təsdiqləmədən əvvəl səbətə məhsul əlavə et', 'warning')
       return
     }
 
@@ -272,7 +272,7 @@ function App() {
     const nextOrder = {
       id: orderId,
       createdAt,
-      status: 'Processing',
+      status: 'processing',
       total: cartSubtotal,
       items: cartItems.map((item) => ({
         id: item.id,
@@ -299,14 +299,14 @@ function App() {
 
     setCart([])
     setCheckoutDraft(initialCheckoutDraft)
-    addToast(`Order ${orderId} placed successfully`, 'success')
+    addToast(`Sifariş ${orderId} uğurla yaradıldı`, 'success')
   }
 
   const reorderFromOrder = (orderId) => {
     const selectedOrder = orders.find((order) => order.id === orderId)
 
     if (!selectedOrder || !selectedOrder.items?.length) {
-      addToast('Order items not available for reorder', 'warning')
+      addToast('Bu sifariş üçün yenidən sifariş ediləcək məhsul tapılmadı', 'warning')
       return
     }
 
@@ -320,7 +320,7 @@ function App() {
       return Array.from(quantityById.entries()).map(([id, quantity]) => ({ id, quantity }))
     })
 
-    addToast(`Items from ${orderId} added to cart`, 'success')
+    addToast(`${orderId} sifarişindəki məhsullar səbətə əlavə edildi`, 'success')
   }
 
   return (
@@ -428,7 +428,7 @@ function App() {
         className="surv-floating-newsletter"
         onClick={() => setIsNewsletterOpen(true)}
       >
-        Open offers modal
+        Təklif pəncərəsini aç
       </button>
 
       <AuthModal

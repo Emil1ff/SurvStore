@@ -14,7 +14,7 @@ function Footer() {
           <div className="surv-footer__brand">
             <span className="surv-footer__brandmark">Surv Store</span>
             <p>
-              Curated grocery experience with faster delivery, trusted sourcing, and member-only weekly offers.
+              Sürətli çatdırılma, etibarlı tədarük və üzvlərə özəl həftəlik təkliflərlə seçilmiş ərzaq təcrübəsi.
             </p>
 
             <ul className="surv-footer__social list-unstyled">
@@ -41,8 +41,8 @@ function Footer() {
             </ul>
 
             <div className="surv-footer__trust">
-              <span>Secure checkout</span>
-              <span>Fresh-stock promise</span>
+              <span>Təhlükəsiz ödəniş</span>
+              <span>Təzə məhsul zəmanəti</span>
             </div>
           </div>
 
@@ -62,23 +62,23 @@ function Footer() {
           </div>
 
           <div className="surv-footer__subscribe">
-            <span className="surv-footer__eyebrow">Stay Updated</span>
-            <h5>Get weekly drops and private deals</h5>
-            <p>Subscribe to our newsletter and receive exclusive promos before they go live.</p>
+            <span className="surv-footer__eyebrow">Yeniliklərdən xəbərdar ol</span>
+            <h5>Həftəlik yenilikləri və özəl endirimləri qaçırma</h5>
+            <p>Bülletenimizə abunə olun və kampaniyaları hamıdan əvvəl əldə edin.</p>
 
             <form className="surv-footer__form" onSubmit={(event) => event.preventDefault()}>
-              <input type="email" placeholder="Email address" aria-label="Email address" />
-              <button type="submit">Subscribe</button>
+              <input type="email" placeholder="E-poçt ünvanı" aria-label="E-poçt ünvanı" />
+              <button type="submit">Abunə ol</button>
             </form>
 
-            <small>By subscribing, you agree to receive marketing emails from Surv Store.</small>
+            <small>Abunə olmaqla Surv Store-dan marketinq e-poçtları almağa razılıq verirsiniz.</small>
           </div>
         </div>
 
         <div className="surv-footer__bottom">
-          <p>Copyright 2026 Surv Store. All rights reserved.</p>
-          <p>Surv Store premium commerce experience for modern grocery shopping.</p>
-          <p>Designed for a premium shopping flow on desktop and mobile.</p>
+          <p>Copyright 2026 Surv Store. Bütün hüquqlar qorunur.</p>
+          <p>Surv Store müasir ərzaq alış-verişi üçün premium ticarət təcrübəsi təqdim edir.</p>
+          <p>Desktop və mobil üçün rahat, sürətli və premium alış-veriş axını üçün hazırlanıb.</p>
         </div>
       </div>
     </footer>
